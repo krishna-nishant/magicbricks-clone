@@ -85,12 +85,15 @@ const PropertyList = () => {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-16 flex justify-center items-center min-h-[60vh]">
+      <div className="container mx-auto px-4 py-16 flex flex-col justify-center items-center min-h-[60vh]">
         <div className="animate-pulse flex flex-col items-center">
           <div className="h-12 w-12 rounded-full bg-red-200 mb-4"></div>
           <div className="h-4 w-48 bg-gray-200 rounded mb-2"></div>
           <div className="h-3 w-32 bg-gray-200 rounded"></div>
         </div>
+        <p className="mt-6 text-sm text-gray-500 text-center">
+          Loading properties... The demo API runs on a free server and can take up to a minute to wake up.
+        </p>
       </div>
     )
   }
