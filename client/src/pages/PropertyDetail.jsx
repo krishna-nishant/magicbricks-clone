@@ -90,7 +90,7 @@ const PropertyDetail = () => {
     property
 
   // Default image if no images are available
-  const propertyImages = images && images.length > 0 ? images : ["https://via.placeholder.com/800x500?text=No+Image"]
+  const propertyImages = images && images.length > 0 ? images : ["/placeholder.svg"]
 
   return (
     <div className="container mx-auto px-4 py-8 animate-fadeIn">
@@ -108,6 +108,7 @@ const PropertyDetail = () => {
           <img
             src={propertyImages[activeImageIndex] || "/placeholder.svg"}
             alt={title}
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/placeholder.svg" }}
             className="w-full h-full object-cover transition-opacity duration-500"
           />
 

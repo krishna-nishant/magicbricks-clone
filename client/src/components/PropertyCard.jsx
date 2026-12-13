@@ -5,7 +5,7 @@ const PropertyCard = ({ property }) => {
   const { _id, title, price, location, type, bedrooms, bathrooms, area, images, featured } = property
 
   // Default image if no images are available
-  const imageUrl = images && images.length > 0 ? images[0] : "https://via.placeholder.com/300x200?text=No+Image"
+  const imageUrl = images && images.length > 0 ? images[0] : "/placeholder.svg"
 
   return (
     <div className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 group">
@@ -13,6 +13,7 @@ const PropertyCard = ({ property }) => {
         <img
           src={imageUrl || "/placeholder.svg"}
           alt={title}
+          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/placeholder.svg" }}
           className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {featured && (

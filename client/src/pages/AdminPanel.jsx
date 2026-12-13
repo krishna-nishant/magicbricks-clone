@@ -169,9 +169,10 @@ const AdminPanel = () => {
                               src={
                                 property.images && property.images.length > 0
                                   ? property.images[0]
-                                  : "https://via.placeholder.com/48?text=MB"
+                                  : "/placeholder.svg"
                               }
                               alt={property.title}
+                              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/placeholder.svg" }}
                             />
                           </div>
                           <div className="ml-4">
